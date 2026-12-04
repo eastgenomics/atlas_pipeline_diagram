@@ -11,9 +11,6 @@
 
 ```mermaid
 flowchart LR
-    %% Inputs
-    samplesheet[/"samplesheet"/] --> bcl_convert
-
     bcl_convert --> sentieon_bwa
     bcl_convert --> fastqc[eggd_fastqc]
     sentieon_bwa --> chr_prefix
@@ -58,7 +55,6 @@ flowchart LR
     %% Contamination screen
     vep --> contamination_screen[eggd_contamination-screen]
     verifybamid --> contamination_screen
-    samplesheet --> contamination_screen
 
     %% Colour coding
     class sentieon_tnbam,vcf_norm,vep,sompy,picard,verifybamid,sex_check,flagstat,mosdepth,athena main;
